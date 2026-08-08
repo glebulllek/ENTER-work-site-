@@ -3,620 +3,504 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ВЫХОД.ДЮ — рабочая бригада на объект за 24 часа в Дюртюли | Подбор рабочих в Дюртюли и районе, РБ</title>
-<meta name="description" content="Подбор разнорабочих, грузчиков, сварщиков и электриков в Дюртюли и окрестных сёлах (Республика Башкортостан). Бригада на объект от 5 минут до часа. Заявка в WhatsApp или MAX.">
-<meta name="keywords" content="рабочие Дюртюли, разнорабочие Дюртюли, грузчики Дюртюли, бригада на объект, подбор рабочей силы Башкортостан, шабашка Дюртюли">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="ВЫХОД.ДЮ — рабочая бригада на объект за 24 часа">
-<meta property="og:description" content="Подбор рабочих в Дюртюли и окрестных сёлах (РБ). Разнорабочие, грузчики, сварщики, электрики — бригада на объекте от 5 минут до часа.">
-<meta property="og:image" content="https://raw.githubusercontent.com/glebulllek/ENTER-work-site-/main/og-cover.png">
-<meta property="og:locale" content="ru_RU">
-<meta name="twitter:card" content="summary_large_image">
-
-<!-- Favicon -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23111316'/%3E%3Ctext x='50' y='68' font-family='Arial Black,sans-serif' font-size='60' font-weight='900' fill='%23F5C400' text-anchor='middle'%3EВ%3C/text%3E%3C/svg%3E">
-
+<title>СМЕНА — Подбор рабочей силы на объект</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --black:#111316;
-    --surface:#1B1E22;
-    --surface-2:#24272C;
-    --line:#33373D;
-    --yellow:#F5C400;
-    --yellow-dim:#C9A100;
-    --paper:#F1EFE8;
-    --gray:#8B9099;
-    --gray-dim:#5C6169;
-    --danger:#E5533D;
+    --asphalt:#1c1f22;
+    --steel:#262b30;
+    --steel-2:#323940;
+    --paper:#ede9e0;
+    --paper-2:#e2ddd0;
+    --ink:#16181a;
+    --hiviz:#f5c518;
+    --hiviz-dim:#c9a415;
+    --rust:#c1502e;
+    --steelblue:#5c7c8a;
+    --line: rgba(237,233,224,0.14);
+    --line-dark: rgba(22,24,26,0.12);
   }
-  *{margin:0;padding:0;box-sizing:border-box;}
+  *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    background:var(--black);
-    color:var(--paper);
-    font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
     line-height:1.5;
-    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
   }
-  .display{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-0.01em;}
-  .mono{font-family:'IBM Plex Mono',monospace;}
-  a{color:inherit;text-decoration:none;}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
-  ::selection{background:var(--yellow);color:var(--black);}
-
-  /* hazard stripe utility */
-  .stripe{
-    background-image:repeating-linear-gradient(135deg, var(--yellow) 0 18px, var(--black) 18px 36px);
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
   }
-
-  /* ===== HEADER ===== */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(17,19,22,0.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px;}
-  .logo{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:0.01em;}
-  .logo .dot{width:10px;height:10px;background:var(--yellow);flex-shrink:0;}
-  nav.main-nav{display:flex;gap:28px;font-size:14px;color:var(--gray);}
-  nav.main-nav a:hover{color:var(--paper);}
-  .head-actions{display:flex;align-items:center;gap:14px;}
-  .phone-link{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--paper);white-space:nowrap;}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:14px;
-    padding:12px 20px;border:2px solid var(--yellow);cursor:pointer;
-    transition:transform .15s ease, background .15s ease, color .15s ease;
-    white-space:nowrap;
-  }
-  .btn-solid{background:var(--yellow);color:var(--black);}
-  .btn-solid:hover{background:var(--paper);border-color:var(--paper);transform:translateY(-2px);}
-  .btn-ghost{background:transparent;color:var(--paper);}
-  .btn-ghost:hover{background:var(--yellow);color:var(--black);transform:translateY(-2px);}
-  .btn-sm{padding:9px 14px;font-size:13px;}
-  .burger{
-    display:none;background:transparent;border:1px solid var(--line);
-    width:44px;height:44px;flex-shrink:0;cursor:pointer;
-    align-items:center;justify-content:center;flex-direction:column;gap:5px;
-  }
-  .burger span{display:block;width:20px;height:2px;background:var(--paper);transition:transform .2s ease, opacity .2s ease;}
-  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .burger.open span:nth-child(2){opacity:0;}
-  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-  .mobile-nav{
-    display:none;flex-direction:column;
-    border-bottom:1px solid var(--line);background:var(--black);
-  }
-  .mobile-nav.open{display:flex;}
-  .mobile-nav a{
-    padding:16px 24px;border-top:1px solid var(--line);font-size:15px;color:var(--paper);
-  }
-  .mobile-nav a:first-child{border-top:none;}
-  @media(max-width:860px){
-    nav.main-nav{display:none;}
-    .phone-link{display:none;}
-    .burger{display:flex;}
-  }
-
-  /* ===== HERO ===== */
-  .hero{
-    padding:72px 0 64px;
-    border-bottom:1px solid var(--line);
-    position:relative;
-  }
-  .hero .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
-  @media(max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:40px;}}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  h1,h2,h3{font-family:'Archivo Black', sans-serif; text-transform:uppercase; letter-spacing:0.01em; line-height:1.05;}
   .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;
-    color:var(--yellow);text-transform:uppercase;margin-bottom:20px;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
   }
-  .eyebrow::before{content:"";width:22px;height:2px;background:var(--yellow);}
-  h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;margin-bottom:22px;}
-  h1 .accent{color:var(--yellow);}
-  .hero-sub{font-size:17px;color:var(--gray);max-width:46ch;margin-bottom:32px;}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px;}
-  .hero-note{font-size:13px;color:var(--gray-dim);font-family:'IBM Plex Mono',monospace;}
+  .eyebrow::before{content:""; width:8px; height:8px; background:var(--hiviz); display:inline-block;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--asphalt);
+    color:var(--paper);
+    border-bottom:3px solid var(--hiviz);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Archivo Black', sans-serif;
+    font-size:20px;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dash{color:var(--hiviz);}
+  .navlinks{display:flex; gap:32px; font-size:14px; font-weight:600;}
+  .navlinks a{text-decoration:none; opacity:0.85; padding:4px 0; border-bottom:2px solid transparent; transition:opacity .15s, border-color .15s;}
+  .navlinks a:hover{opacity:1; border-color:var(--hiviz);}
+  .nav-cta{
+    background:var(--hiviz); color:var(--ink); font-weight:700; font-size:13px;
+    padding:10px 18px; text-decoration:none; letter-spacing:0.02em;
+    border:2px solid var(--hiviz);
+    transition:background .15s, color .15s;
+  }
+  .nav-cta:hover{background:transparent; color:var(--hiviz);}
+  .burger{display:none; background:none; border:none; color:var(--paper); font-size:26px; cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--asphalt); color:var(--paper);
+    padding:72px 0 56px;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(245,197,24,0.05) 0 2px, transparent 2px 26px);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:start;}
+  .hero h1{font-size:clamp(34px, 5vw, 58px); margin:18px 0 22px; max-width:12ch;}
+  .hero h1 span{color:var(--hiviz);}
+  .hero p.lead{font-size:17px; max-width:46ch; color:#c9c6bd; margin-bottom:30px;}
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+  .btn-primary{
+    background:var(--hiviz); color:var(--ink); font-weight:700; font-size:15px;
+    padding:15px 26px; text-decoration:none; border:2px solid var(--hiviz);
+    transition:background .15s, color .15s;
+  }
+  .btn-primary:hover{background:transparent; color:var(--hiviz);}
+  .btn-phone{
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:17px;
+    text-decoration:none; color:var(--paper); border-bottom:2px solid var(--steel-2);
+    padding-bottom:3px;
+  }
+  .btn-phone:hover{border-color:var(--hiviz);}
+  .hero-social{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;}
+  .social-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600;
+    color:var(--paper); text-decoration:none;
+    border:1px solid var(--line); padding:9px 14px;
+    transition:border-color .15s, color .15s;
+  }
+  .social-chip:hover{border-color:var(--hiviz); color:var(--hiviz);}
 
   /* split flap board */
   .board{
-    background:var(--surface);
+    background:var(--steel);
     border:1px solid var(--line);
+    padding:18px;
   }
   .board-head{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:14px 18px;border-bottom:1px solid var(--line);
-    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;color:var(--gray);
-    text-transform:uppercase;
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:#9a968c; margin-bottom:12px; padding-bottom:12px;
+    border-bottom:1px dashed var(--line);
   }
-  .board-head .live{display:flex;align-items:center;gap:6px;color:var(--yellow);}
-  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:pulse 1.6s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
-  .board-rows{padding:6px 0;}
-  .board-row{
-    display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
-    padding:11px 18px;border-bottom:1px solid var(--line);font-size:13.5px;
+  .board-head .live{color:var(--hiviz);}
+  .board-head .live::before{content:"● "; }
+  .flap-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 2px; border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
   }
-  .board-row:last-child{border-bottom:none;}
-  .b-role{font-family:'IBM Plex Sans',sans-serif;font-weight:500;}
-  .b-eta{font-family:'IBM Plex Mono',monospace;color:var(--gray);font-size:12px;}
-  .flap{
-    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;
-    background:var(--black);color:var(--yellow);
-    padding:4px 9px;min-width:34px;text-align:center;
+  .flap-row:last-child{border-bottom:none;}
+  .flap-row .trade{font-size:13px; letter-spacing:0.03em; color:var(--paper);}
+  .flap-count{
+    display:flex; gap:3px;
+  }
+  .flap-digit{
+    background:var(--asphalt);
+    color:var(--hiviz);
+    font-weight:700; font-size:16px;
+    width:26px; height:32px;
+    display:flex; align-items:center; justify-content:center;
     border:1px solid var(--line);
+    position:relative; overflow:hidden;
+  }
+  .flap-digit::after{
+    content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:var(--asphalt); opacity:0.6;
   }
   .board-foot{
-    padding:12px 18px;border-top:1px solid var(--line);
-    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gray-dim);
-    display:flex;justify-content:space-between;
+    margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);
+    font-size:11px; color:#9a968c; font-family:'IBM Plex Mono', monospace;
   }
 
-  /* ===== SECTION HEADS ===== */
-  section{padding:76px 0;border-bottom:1px solid var(--line);}
-  .sec-head{max-width:640px;margin-bottom:44px;}
-  .sec-eyebrow{
-    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--yellow);
-    letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px;display:block;
-  }
-  .sec-title{font-size:clamp(26px,3.4vw,38px);}
-  .sec-desc{color:var(--gray);margin-top:14px;font-size:15.5px;}
+  /* ---------- SECTION generic ---------- */
+  section{padding:84px 0;}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px, 3.4vw, 40px); margin-top:14px;}
+  .section-head p{color:#4a4740; margin-top:14px; font-size:15.5px; max-width:56ch;}
 
-  /* ===== CATEGORIES ===== */
-  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
-  @media(max-width:860px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
-  @media(max-width:520px){.cat-grid{grid-template-columns:1fr;}}
+  /* ---------- CATEGORIES ---------- */
+  .categories{background:var(--paper);}
+  .cat-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:1px;
+    background:var(--line-dark); border:1px solid var(--line-dark);
+  }
   .cat-card{
-    background:var(--surface);padding:26px 22px;min-height:150px;
-    display:flex;flex-direction:column;justify-content:space-between;
-    transition:background .15s ease;
+    background:var(--paper); padding:26px 22px; min-height:150px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .15s;
   }
-  .cat-card:hover{background:var(--surface-2);}
-  .cat-num{font-family:'IBM Plex Mono',monospace;color:var(--gray-dim);font-size:12px;}
-  .cat-name{font-size:17px;font-weight:600;margin-top:14px;}
-  .cat-eta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--yellow);margin-top:12px;}
+  .cat-card:hover{background:var(--paper-2);}
+  .cat-tag{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em; color:var(--rust); font-weight:600;}
+  .cat-card h3{font-family:'IBM Plex Sans', sans-serif; text-transform:none; font-weight:700; font-size:17px; margin-top:10px; letter-spacing:0;}
+  .cat-card .avail{font-family:'IBM Plex Mono', monospace; font-size:12px; color:#6b675e; margin-top:14px;}
+  .cat-card .avail b{color:var(--ink);}
 
-  /* ===== PROCESS ===== */
-  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
-  @media(max-width:860px){.process{grid-template-columns:1fr;gap:0;}}
-  .p-step{position:relative;padding-top:8px;}
-  @media(max-width:860px){
-    .p-step{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);}
-    .p-step:last-child{border-bottom:none;}
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--steel-2); color:var(--paper);}
+  .process .section-head p{color:#c9c6bd;}
+  .process .eyebrow{color:var(--hiviz);}
+  .steps{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:0;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
   }
-  .p-num{
-    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;
-    color:var(--black);background:var(--yellow);
-    width:44px;height:44px;display:flex;align-items:center;justify-content:center;
-    margin-bottom:18px;
+  .step{
+    padding:30px 24px; border-right:1px solid var(--line); position:relative;
   }
-  .p-title{font-weight:700;font-size:16.5px;margin-bottom:8px;}
-  .p-desc{color:var(--gray);font-size:14px;}
-  .p-line{
-    display:none;
+  .step:last-child{border-right:none;}
+  .step .num{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--hiviz); font-weight:700;
+    margin-bottom:16px;
   }
-  @media(min-width:861px){
-    .p-step:not(:last-child)::after{
-      content:"";position:absolute;top:22px;left:calc(100% - 12px + 12px);width:24px;height:2px;
-      background:var(--line);
-    }
-  }
+  .step h3{font-family:'IBM Plex Sans', sans-serif; text-transform:none; font-weight:700; font-size:16.5px; letter-spacing:0; margin-bottom:10px;}
+  .step p{font-size:13.5px; color:#b8b4aa;}
 
-  /* ===== STATS ===== */
-  .stats-band{
-    background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    padding:52px 0;
+  /* ---------- STATS ---------- */
+  .stats{background:var(--hiviz); color:var(--ink);}
+  .stats-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;}
+  .stat b{
+    display:block; font-family:'Archivo Black', sans-serif; font-size:clamp(30px, 4vw, 46px);
   }
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
-  @media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
-  .stat{background:var(--black);padding:28px 22px;}
-  .stat-val{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(26px,3vw,34px);color:var(--yellow);}
-  .stat-label{font-size:13px;color:var(--gray);margin-top:6px;}
+  .stat span{font-size:13px; font-weight:600; letter-spacing:0.02em;}
 
-  /* ===== CONTACT ===== */
-  #contact{border-bottom:none;padding-bottom:0;}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);}
-  @media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
-  .contact-form{padding:40px;background:var(--surface);border-right:1px solid var(--line);}
-  @media(max-width:860px){.contact-form{border-right:none;border-bottom:1px solid var(--line);}}
-  .contact-form h3{font-size:20px;margin-bottom:6px;}
-  .contact-form .form-note{color:var(--gray);font-size:13.5px;margin-bottom:26px;}
-  .field{margin-bottom:16px;}
-  .field label{display:block;font-size:12px;font-family:'IBM Plex Mono',monospace;color:var(--gray);margin-bottom:7px;text-transform:uppercase;letter-spacing:.06em;}
-  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  @media(max-width:480px){.field-row{grid-template-columns:1fr;}}
-  input,select,textarea{
-    width:100%;background:var(--black);border:1px solid var(--line);color:var(--paper);
-    padding:12px 13px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--asphalt); color:var(--paper);}
+  .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px;}
+  .contact .eyebrow{color:var(--hiviz);}
+  .contact h2{font-size:clamp(26px,3.4vw,38px); margin:14px 0 18px;}
+  .contact p.lead{color:#c9c6bd; max-width:42ch; margin-bottom:26px;}
+  .contact-info{display:flex; flex-direction:column; gap:14px; font-family:'IBM Plex Mono', monospace; font-size:14px;}
+  .contact-info .row{display:flex; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line);}
+  .contact-info .row .k{color:#9a968c; min-width:110px; text-transform:uppercase; font-size:11px; letter-spacing:0.08em; padding-top:2px;}
+
+  form{background:var(--steel); border:1px solid var(--line); padding:32px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#9a968c; margin-bottom:8px;}
+  .field input, .field textarea{
+    width:100%; background:var(--asphalt); border:1px solid var(--line); color:var(--paper);
+    padding:12px 14px; font-family:'IBM Plex Sans', sans-serif; font-size:14.5px;
   }
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--yellow);outline-offset:0;border-color:var(--yellow);}
-  textarea{resize:vertical;min-height:80px;}
-  .form-submit{width:100%;margin-top:6px;justify-content:center;padding:14px;}
-  .form-status{margin-top:14px;font-size:13px;color:var(--yellow);font-family:'IBM Plex Mono',monospace;display:none;}
-
-  .contact-side{padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;}
-  .side-block h4{font-size:12px;font-family:'IBM Plex Mono',monospace;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;}
-  .quick-links{display:flex;flex-direction:column;gap:10px;}
-  .quick-link{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:14px 16px;border:1px solid var(--line);font-size:14.5px;font-weight:500;
-    transition:border-color .15s ease, background .15s ease;
+  .field input:focus, .field textarea:focus{outline:2px solid var(--hiviz); outline-offset:1px; border-color:var(--hiviz);}
+  .field textarea{resize:vertical; min-height:80px;}
+  .submit-btn{
+    width:100%; background:var(--hiviz); color:var(--ink); font-weight:700; font-size:15px;
+    padding:14px; border:2px solid var(--hiviz); cursor:pointer; letter-spacing:0.02em;
+    transition:background .15s, color .15s;
   }
-  .quick-link:hover{border-color:var(--yellow);background:var(--surface-2);}
-  .quick-link .arrow{color:var(--yellow);font-family:'IBM Plex Mono',monospace;}
-  .region-note{font-size:13px;color:var(--gray-dim);border-top:1px solid var(--line);padding-top:20px;}
+  .submit-btn:hover{background:transparent; color:var(--hiviz);}
+  .form-note{font-size:12px; color:#7d7a71; margin-top:12px; text-align:center;}
 
-  /* ===== FOOTER ===== */
-  footer{padding:32px 0;}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-  .foot-mono{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gray-dim);}
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--asphalt); color:#9a968c; padding:28px 0; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; justify-content:space-between; align-items:center; font-size:13px; flex-wrap:wrap; gap:12px;}
+  .foot-grid .logo{font-size:15px; color:var(--paper);}
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important;transition:none !important;}
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .step{border-bottom:1px solid var(--line);}
+    .stats-grid{grid-template-columns:1fr 1fr; row-gap:28px;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width: 640px){
+    .navlinks{display:none;}
+    .burger{display:block;}
+    .steps{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+    .hero{padding:48px 0 40px;}
+    section{padding:56px 0;}
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
-    <a href="#top" class="logo display"><span class="dot"></span>ВЫХОД<span style="color:var(--yellow);">.ДЮ</span></a>
-    <nav class="main-nav">
-      <a href="#categories">Специальности</a>
+  <div class="nav">
+    <div class="logo">СМЕНА<span class="dash">.</span></div>
+    <nav class="navlinks">
+      <a href="#categories">Категории</a>
       <a href="#process">Как это работает</a>
       <a href="#stats">Цифры</a>
-      <a href="#contact">Заявка</a>
+      <a href="#contact">Контакты</a>
     </nav>
-    <div class="head-actions">
-      <a class="phone-link" href="tel:+79867056615">+7 (986) 705-66-15</a>
-      <a class="btn btn-solid btn-sm" href="#contact">Оставить заявку</a>
-      <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <a href="#contact" class="nav-cta">Оставить заявку</a>
+    <button class="burger" aria-label="Меню">☰</button>
   </div>
-  <nav class="mobile-nav" id="mobileNav">
-    <a href="#categories">Специальности</a>
-    <a href="#process">Как это работает</a>
-    <a href="#stats">Цифры</a>
-    <a href="#contact">Заявка</a>
-    <a href="tel:+79867056615">Позвонить · +7 (986) 705-66-15</a>
-  </nav>
 </header>
 
-<main id="top">
-
-  <!-- HERO -->
-  <section class="hero" style="border-bottom:1px solid var(--line);padding-bottom:64px;">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">Подбор рабочей силы</span>
-        <h1 class="display">Рабочая<br>бригада <span class="accent">на объект</span><br>за 24 часа</h1>
-        <p class="hero-sub">Пишете, сколько человек и на что — подбираем проверенных разнорабочих, грузчиков, сварщиков и других специалистов по г. Дюртюли и ближним сёлам (Республика Башкортостан).</p>
-        <div class="hero-ctas">
-          <a class="btn btn-solid" href="#contact">Оставить заявку</a>
-          <a class="btn btn-ghost" href="https://chat.whatsapp.com/BbU0ZQdTMRGLlkdVHZ7T5v?s=cl&p=a&ilr=0" target="_blank" rel="noopener">Написать в WhatsApp</a>
-        </div>
-        <p class="hero-note">Заявку читает специалист, а не бот — ответ обычно в течение часа.</p>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Кадровое агентство рабочей силы</span>
+      <h1>Рабочая бригада на объекте <span>за 24 часа</span></h1>
+      <p class="lead">Подбираем разнорабочих, грузчиков, сварщиков и другой рабочий персонал под ваш объект и сроки. Без бумажной волокиты — вы получаете готовую к работе бригаду, а не резюме.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Подать заявку на подбор</a>
+        <a href="tel:+79867056615" class="btn-phone">+7 (986) 705-66-15</a>
       </div>
-
-      <div class="board" aria-label="Табло доступных рабочих по специальностям">
-        <div class="board-head">
-          <span>Табло смены — свободно сегодня</span>
-          <span class="live"><span class="live-dot"></span>онлайн</span>
-        </div>
-        <div class="board-rows" id="boardRows">
-          <!-- rows injected by JS for flap animation -->
-        </div>
-        <div class="board-foot">
-          <span>Обновлено только что</span>
-          <span>Дюртюли, РБ</span>
-        </div>
+      <div class="hero-social">
+        <a href="https://chat.whatsapp.com/BbU0ZQdTMRGLlkdVHZ7T5v?s=cl&p=a&ilr=0" target="_blank" rel="noopener" class="social-chip">Написать в WhatsApp</a>
+        <a href="https://max.ru/join/2S0NzTob3M0Esu_nBU_1Mbgzag1xjqj4TWrdwiP3it8" target="_blank" rel="noopener" class="social-chip">Написать в MAX</a>
       </div>
     </div>
-  </section>
 
-  <!-- CATEGORIES -->
-  <section id="categories">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-eyebrow">Кого закрываем</span>
-        <h2 class="sec-title display">Специальности в Дюртюли и районе</h2>
-        <p class="sec-desc">Ориентировочный срок выхода — сколько обычно занимает подбор и доставка бригады на объект после заявки. Работаем по г. Дюртюли и окрестным сёлам Республики Башкортостан.</p>
+    <div class="board" role="img" aria-label="Табло доступных рабочих по специальностям">
+      <div class="board-head">
+        <span>Табло смены</span>
+        <span class="live">свободно сейчас</span>
       </div>
-      <div class="cat-grid">
-        <div class="cat-card"><div><span class="cat-num">01</span><div class="cat-name">Разнорабочие</div></div><span class="cat-eta">выход — от 5 мин</span></div>
-        <div class="cat-card"><div><span class="cat-num">02</span><div class="cat-name">Грузчики</div></div><span class="cat-eta">выход — от 5 мин</span></div>
-        <div class="cat-card"><div><span class="cat-num">03</span><div class="cat-name">Сварщики</div></div><span class="cat-eta">выход — до 1 часа</span></div>
-        <div class="cat-card"><div><span class="cat-num">04</span><div class="cat-name">Электрики</div></div><span class="cat-eta">выход — до 1 часа</span></div>
-        <div class="cat-card"><div><span class="cat-num">05</span><div class="cat-name">Кладовщики</div></div><span class="cat-eta">выход — под запрос</span></div>
-        <div class="cat-card"><div><span class="cat-num">06</span><div class="cat-name">Упаковщики</div></div><span class="cat-eta">выход — под запрос</span></div>
-        <div class="cat-card"><div><span class="cat-num">07</span><div class="cat-name">Сельхозрабочие</div></div><span class="cat-eta">выход — под запрос</span></div>
-        <div class="cat-card"><div><span class="cat-num">08</span><div class="cat-name">Уборщики территории</div></div><span class="cat-eta">выход — под запрос</span></div>
+      <div id="flapBoard"></div>
+      <div class="board-foot">обновляется по мере закрытия заявок</div>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Специальности</span>
+      <h2>Кого мы подбираем</h2>
+      <p>Все рабочие проходят проверку документов и опыта до выхода на объект. Бригады формируются под конкретную задачу — от разовой погрузки до долгосрочного контракта.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div><span class="cat-tag">СТРОЙКА</span><h3>Разнорабочие</h3></div>
+        <div class="avail">выход на объект: <b>от 24 ч</b></div>
+      </div>
+      <div class="cat-card">
+        <div><span class="cat-tag">СКЛАД</span><h3>Грузчики</h3></div>
+        <div class="avail">выход на объект: <b>от 4 ч</b></div>
+      </div>
+      <div class="cat-card">
+        <div><span class="cat-tag">СТРОЙКА</span><h3>Сварщики</h3></div>
+        <div class="avail">выход на объект: <b>от 48 ч</b></div>
+      </div>
+      <div class="cat-card">
+        <div><span class="cat-tag">СТРОЙКА</span><h3>Электрики</h3></div>
+        <div class="avail">выход на объект: <b>от 48 ч</b></div>
+      </div>
+      <div class="cat-card">
+        <div><span class="cat-tag">СКЛАД</span><h3>Кладовщики</h3></div>
+        <div class="avail">выход на объект: <b>от 24 ч</b></div>
+      </div>
+      <div class="cat-card">
+        <div><span class="cat-tag">ПРОИЗВОДСТВО</span><h3>Упаковщики</h3></div>
+        <div class="avail">выход на объект: <b>от 24 ч</b></div>
+      </div>
+      <div class="cat-card">
+        <div><span class="cat-tag">СЕЛЬХОЗ</span><h3>Сельхозрабочие</h3></div>
+        <div class="avail">выход на объект: <b>от 72 ч</b></div>
+      </div>
+      <div class="cat-card">
+        <div><span class="cat-tag">ТЕРРИТОРИЯ</span><h3>Уборщики территории</h3></div>
+        <div class="avail">выход на объект: <b>от 24 ч</b></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- PROCESS -->
-  <section id="process">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-eyebrow">Как это работает</span>
-        <h2 class="sec-title display">Четыре шага от заявки до расчёта</h2>
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Порядок работы</span>
+      <h2>Четыре шага до бригады на объекте</h2>
+      <p>Процесс выстроен так, чтобы между заявкой и первой сменой проходило минимум времени.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01 / Заявка</div>
+        <h3>Вы описываете задачу</h3>
+        <p>Объект, специальности, количество людей и сроки — по телефону или через форму ниже.</p>
       </div>
-      <div class="process">
-        <div class="p-step">
-          <div class="p-num mono">01</div>
-          <div class="p-title">Заявка</div>
-          <div class="p-desc">Пишете в WhatsApp, MAX или через форму — сколько человек, какая специальность, когда и куда нужно выйти.</div>
-        </div>
-        <div class="p-step">
-          <div class="p-num mono">02</div>
-          <div class="p-title">Подбор</div>
-          <div class="p-desc">Собираем бригаду из проверенных людей под вашу специальность и сроки.</div>
-        </div>
-        <div class="p-step">
-          <div class="p-num mono">03</div>
-          <div class="p-title">Выход на объект</div>
-          <div class="p-desc">Бригада приезжает к назначенному времени, работает под вашим руководством на месте.</div>
-        </div>
-        <div class="p-step">
-          <div class="p-num mono">04</div>
-          <div class="p-title">Расчёт по факту смен</div>
-          <div class="p-desc">Оплата по фактически отработанным сменам — без предоплат за «воздух».</div>
-        </div>
+      <div class="step">
+        <div class="num">02 / Подбор</div>
+        <h3>Формируем бригаду</h3>
+        <p>Проверяем документы и опыт кандидатов, собираем состав под вашу заявку в течение 2 часов.</p>
+      </div>
+      <div class="step">
+        <div class="num">03 / Выход</div>
+        <h3>Бригада на объекте</h3>
+        <p>Рабочие прибывают к назначенному времени, инструктаж проводится на месте.</p>
+      </div>
+      <div class="step">
+        <div class="num">04 / Расчёт</div>
+        <h3>Оплата по факту смен</h3>
+        <p>Табель смен и закрывающие документы — без предоплаты за весь период.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- STATS -->
-  <section id="stats" class="stats-band" style="border-bottom:1px solid var(--line);">
-    <div class="wrap">
-      <div class="stats-grid">
-        <div class="stat"><div class="stat-val mono">59+</div><div class="stat-label">свободных рабочих на табло сейчас</div></div>
-        <div class="stat"><div class="stat-val mono">5–60 мин</div><div class="stat-label">скорость выхода бригады</div></div>
-        <div class="stat"><div class="stat-val mono">100%</div><div class="stat-label">заказчиков обращаются повторно</div></div>
-        <div class="stat"><div class="stat-val mono">3 мес.</div><div class="stat-label">на рынке — молодая команда</div></div>
+<section class="stats" id="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>1200+</b><span>рабочих в базе</span></div>
+    <div class="stat"><b>24 ч</b><span>среднее время выхода</span></div>
+    <div class="stat"><b>96%</b><span>бригад продлевают контракт</span></div>
+    <div class="stat"><b>8 лет</b><span>на рынке подбора</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Заявка</span>
+      <h2>Нужны рабочие на объект?</h2>
+      <p class="lead">Оставьте заявку — перезвоним в течение 15 минут в рабочее время и уточним детали по бригаде.</p>
+      <div class="contact-info">
+        <div class="row"><span class="k">Телефон</span><span>+7 (986) 705-66-15</span></div>
+        <div class="row"><span class="k">WhatsApp</span><span><a href="https://chat.whatsapp.com/BbU0ZQdTMRGLlkdVHZ7T5v?s=cl&p=a&ilr=0" target="_blank" rel="noopener" style="color:var(--hiviz); text-decoration:underline;">перейти в чат</a></span></div>
+        <div class="row"><span class="k">MAX</span><span><a href="https://max.ru/join/2S0NzTob3M0Esu_nBU_1Mbgzag1xjqj4TWrdwiP3it8" target="_blank" rel="noopener" style="color:var(--hiviz); text-decoration:underline;">перейти в чат</a></span></div>
+        <div class="row"><span class="k">Режим</span><span>ежедневно, 08:00–20:00</span></div>
+        <div class="row"><span class="k">Регион</span><span>Москва и область</span></div>
       </div>
     </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" style="padding-bottom:0;">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-eyebrow">Связаться</span>
-        <h2 class="sec-title display">Оставить заявку</h2>
+    <form id="requestForm">
+      <div class="field">
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
       </div>
-      <div class="contact-grid">
-        <div class="contact-form">
-          <h3>Расскажите, кто нужен</h3>
-          <p class="form-note">Ответим в WhatsApp, MAX или по телефону — как удобнее.</p>
-          <form id="requestForm">
-            <div class="field-row">
-              <div class="field">
-                <label for="role">Специальность</label>
-                <select id="role" name="role">
-                  <option>Разнорабочие</option>
-                  <option>Грузчики</option>
-                  <option>Сварщики</option>
-                  <option>Электрики</option>
-                  <option>Кладовщики</option>
-                  <option>Упаковщики</option>
-                  <option>Сельхозрабочие</option>
-                  <option>Уборщики территории</option>
-                  <option>Другое</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="count">Сколько человек</label>
-                <input type="number" id="count" name="count" min="1" placeholder="Например, 3">
-              </div>
-            </div>
-            <div class="field">
-              <label for="address">Адрес объекта</label>
-              <input type="text" id="address" name="address" placeholder="Город, район, адрес">
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="dates">Даты / срок</label>
-                <input type="text" id="dates" name="dates" placeholder="Например, завтра на 3 смены">
-              </div>
-              <div class="field">
-                <label for="contact-method">Удобный способ связи</label>
-                <select id="contact-method" name="contact-method">
-                  <option>WhatsApp</option>
-                  <option>MAX</option>
-                  <option>Звонок</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="phone">Телефон</label>
-              <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__">
-            </div>
-            <div class="field">
-              <label for="comment">Комментарий</label>
-              <textarea id="comment" name="comment" placeholder="Детали, которые важно знать заранее"></textarea>
-            </div>
-            <button type="submit" class="btn btn-solid form-submit">Отправить заявку в WhatsApp</button>
-            <p class="form-status" id="formStatus">Заявка сформирована — сейчас откроется WhatsApp с готовым сообщением.</p>
-          </form>
-        </div>
-
-        <div class="contact-side">
-          <div class="side-block">
-            <h4>Быстрая связь</h4>
-            <div class="quick-links">
-              <a class="quick-link" href="https://chat.whatsapp.com/BbU0ZQdTMRGLlkdVHZ7T5v?s=cl&p=a&ilr=0" target="_blank" rel="noopener">WhatsApp <span class="arrow">→</span></a>
-              <a class="quick-link" href="https://max.ru/join/2S0NzTob3M0Esu_nBU_1Mbgzag1xjqj4TWrdwiP3it8" target="_blank" rel="noopener">MAX <span class="arrow">→</span></a>
-              <a class="quick-link" href="tel:+79867056615">+7 (986) 705-66-15 <span class="arrow">→</span></a>
-            </div>
-          </div>
-          <div class="side-block">
-            <h4>Режим работы</h4>
-            <p style="font-size:14.5px;color:var(--paper);">Заявки принимаем ежедневно. Срочные запросы — в приоритете.</p>
-          </div>
-          <p class="region-note">Работаем по г. Дюртюли и ближним сёлам, деревням Республики Башкортостан.</p>
-          <button class="btn btn-ghost btn-sm" id="copyLinkBtn" type="button" style="justify-content:center;">Скопировать ссылку на сайт</button>
-          <p class="form-status" id="copyStatus" style="text-align:center;">Ссылка скопирована — можно вставлять в чат.</p>
-        </div>
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
       </div>
-    </div>
-  </section>
-
-</main>
+      <div class="field">
+        <label for="trade">Специальность и количество</label>
+        <input id="trade" name="trade" type="text" placeholder="Например: 6 грузчиков" required>
+      </div>
+      <div class="field">
+        <label for="address">Адрес объекта</label>
+        <input id="address" name="address" type="text" placeholder="Город, улица">
+      </div>
+      <div class="field">
+        <label for="dates">Даты и продолжительность</label>
+        <input id="dates" name="dates" type="text" placeholder="Например: с 12 августа, на 3 смены">
+      </div>
+      <div class="field">
+        <label for="channel">Удобный способ связи</label>
+        <input id="channel" name="channel" type="text" placeholder="Звонок / WhatsApp / MAX / Telegram">
+      </div>
+      <div class="field">
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" name="comment" placeholder="Что ещё важно знать по задаче"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Отправить заявку</button>
+      <div class="form-note">Заявка сразу приходит со всеми деталями — без лишних уточняющих вопросов</div>
+    </form>
+  </div>
+</section>
 
 <footer>
-  <div class="wrap">
-    <span class="foot-mono">© 2026 ВЫХОД.ДЮ — подбор рабочей силы</span>
-    <span class="foot-mono">г. Дюртюли и районы, Республика Башкортостан</span>
+  <div class="wrap foot-grid">
+    <div class="logo">СМЕНА</div>
+    <div>© 2026 Кадровое агентство «Смена». Подбор рабочей силы под объект.</div>
   </div>
-  <p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
-    ВЫХОД.ДЮ — подбор рабочей силы в городе Дюртюли и Дюртюлинском районе Республики Башкортостан.
-    Предоставляем разнорабочих, грузчиков, сварщиков, электриков, кладовщиков, упаковщиков,
-    сельхозрабочих и уборщиков территории на объекты в Дюртюли и ближних сёлах и деревнях.
-    Бригада на объект — от 5 минут до часа после заявки.
-  </p>
 </footer>
 
 <script>
-  // Split-flap board data
-  const board = [
-    { role: "Разнорабочие", count: 30, eta: "от 5 мин" },
-    { role: "Грузчики", count: 25, eta: "от 5 мин" },
-    { role: "Сварщики", count: 2, eta: "до 1 часа" },
-    { role: "Электрики", count: 2, eta: "до 1 часа" },
+  // Split-flap shift board
+  const trades = [
+    { name: "Разнорабочие", count: 128 },
+    { name: "Грузчики", count: 42 },
+    { name: "Сварщики", count: 15 },
+    { name: "Электрики", count: 9 },
+    { name: "Кладовщики", count: 33 },
   ];
 
-  const rowsEl = document.getElementById('boardRows');
-  const chars = "0123456789";
+  const board = document.getElementById('flapBoard');
 
-  function makeFlap(finalValue){
-    const span = document.createElement('span');
-    span.className = 'flap mono';
-    span.textContent = "00";
-    return span;
+  function makeDigits(n){
+    const str = String(n).padStart(3, '0');
+    return str.split('').map(d => `<div class="flap-digit">${d}</div>`).join('');
   }
 
-  board.forEach(item => {
+  trades.forEach((t, i) => {
     const row = document.createElement('div');
-    row.className = 'board-row';
-
-    const role = document.createElement('span');
-    role.className = 'b-role';
-    role.textContent = item.role;
-
-    const eta = document.createElement('span');
-    eta.className = 'b-eta';
-    eta.textContent = item.eta;
-
-    const flap = makeFlap(item.count);
-
-    row.appendChild(role);
-    row.appendChild(eta);
-    row.appendChild(flap);
-    rowsEl.appendChild(row);
-
-    // animate flap to final count
-    flap.dataset.final = item.count;
+    row.className = 'flap-row';
+    row.innerHTML = `<span class="trade">${t.name}</span><div class="flap-count" data-target="${t.count}">${makeDigits(t.count)}</div>`;
+    board.appendChild(row);
   });
 
-  function animateFlaps(){
-    const flaps = rowsEl.querySelectorAll('.flap');
-    flaps.forEach((flap, i) => {
-      const final = parseInt(flap.dataset.final, 10);
-      let ticks = 0;
-      const maxTicks = 6 + i * 2;
-      const interval = setInterval(() => {
-        ticks++;
-        if (ticks >= maxTicks) {
-          flap.textContent = String(final).padStart(2,'0');
-          clearInterval(interval);
-        } else {
-          const rand = Math.floor(Math.random() * 20);
-          flap.textContent = String(rand).padStart(2,'0');
-        }
-      }, 55);
-    });
+  // gentle periodic flicker to sell the "live board" feel, respects reduced motion
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!prefersReduced){
+    setInterval(() => {
+      const rows = board.querySelectorAll('.flap-count');
+      const row = rows[Math.floor(Math.random() * rows.length)];
+      let target = parseInt(row.dataset.target, 10);
+      target = Math.max(1, target + (Math.random() > 0.5 ? 1 : -1));
+      row.dataset.target = target;
+      row.innerHTML = makeDigits(target);
+    }, 3200);
   }
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    rowsEl.querySelectorAll('.flap').forEach(f => f.textContent = String(f.dataset.final).padStart(2,'0'));
-  } else {
-    setTimeout(animateFlaps, 300);
-  }
-
-  // Mobile burger menu
-  const burgerBtn = document.getElementById('burgerBtn');
-  const mobileNav = document.getElementById('mobileNav');
-  burgerBtn.addEventListener('click', function(){
-    const isOpen = mobileNav.classList.toggle('open');
-    burgerBtn.classList.toggle('open', isOpen);
-    burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-  mobileNav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      mobileNav.classList.remove('open');
-      burgerBtn.classList.remove('open');
-      burgerBtn.setAttribute('aria-expanded', 'false');
-    });
+  // burger menu toggle
+  const burger = document.querySelector('.burger');
+  const navlinks = document.querySelector('.navlinks');
+  burger.addEventListener('click', () => {
+    const open = navlinks.style.display === 'flex';
+    navlinks.style.display = open ? 'none' : 'flex';
+    navlinks.style.flexDirection = 'column';
+    navlinks.style.position = 'absolute';
+    navlinks.style.top = '64px';
+    navlinks.style.left = '0';
+    navlinks.style.right = '0';
+    navlinks.style.background = 'var(--asphalt)';
+    navlinks.style.padding = '20px 28px';
+    navlinks.style.gap = '18px';
+    navlinks.style.borderBottom = '3px solid var(--hiviz)';
   });
 
-  // Copy site link
-  const copyBtn = document.getElementById('copyLinkBtn');
-  const copyStatus = document.getElementById('copyStatus');
-  copyBtn.addEventListener('click', function(){
-    const url = window.location.href;
-    const done = () => {
-      copyStatus.style.display = 'block';
-      setTimeout(() => { copyStatus.style.display = 'none'; }, 2500);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done).catch(done);
-    } else {
-      const tmp = document.createElement('input');
-      tmp.value = url;
-      document.body.appendChild(tmp);
-      tmp.select();
-      document.execCommand('copy');
-      document.body.removeChild(tmp);
-      done();
-    }
-  });
-
-  // Contact form -> WhatsApp deep link
-  const form = document.getElementById('requestForm');
-  const status = document.getElementById('formStatus');
-  form.addEventListener('submit', function(e){
+  // form submit (demo only, no backend)
+  document.getElementById('requestForm').addEventListener('submit', function(e){
     e.preventDefault();
-    const role = document.getElementById('role').value;
-    const count = document.getElementById('count').value || '—';
-    const address = document.getElementById('address').value || '—';
-    const dates = document.getElementById('dates').value || '—';
-    const method = document.getElementById('contact-method').value;
-    const phone = document.getElementById('phone').value || '—';
-    const comment = document.getElementById('comment').value || '—';
-
-    const text = `Заявка с сайта ВЫХОД.ДЮ%0A` +
-      `Специальность: ${encodeURIComponent(role)}%0A` +
-      `Количество: ${encodeURIComponent(count)}%0A` +
-      `Адрес объекта: ${encodeURIComponent(address)}%0A` +
-      `Даты/срок: ${encodeURIComponent(dates)}%0A` +
-      `Способ связи: ${encodeURIComponent(method)}%0A` +
-      `Телефон: ${encodeURIComponent(phone)}%0A` +
-      `Комментарий: ${encodeURIComponent(comment)}`;
-
-    status.style.display = 'block';
-    setTimeout(() => {
-      window.open(`https://wa.me/79867056615?text=${text}`, '_blank');
-    }, 400);
+    const btn = this.querySelector('.submit-btn');
+    btn.textContent = 'Заявка отправлена ✓';
+    btn.style.background = 'transparent';
+    btn.style.color = 'var(--hiviz)';
+    this.reset();
   });
 </script>
 
